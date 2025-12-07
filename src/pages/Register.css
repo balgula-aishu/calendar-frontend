@@ -1,0 +1,86 @@
+/* Page Background */
+.register-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f7fa;
+    padding: 20px;
+}
+
+/* Card */
+.register-card {
+    width: 350px;
+    padding: 30px 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+/* Title */
+.register-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Input Fields */
+.input-field {
+    width: 80%;
+    padding: 12px 14px;
+    margin: 10px 0;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.input-field:focus {
+    border-color: #4e8cff;
+    box-shadow: 0 0 4px rgba(78, 140, 255, 0.4);
+}
+
+/* Button */
+.register-btn {
+    width: 70%;
+    padding: 12px;
+    background: #4e8cff;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.2s ease;
+}
+
+.register-btn:hover {
+    background: #3c74d3;
+}
+
+/* Login redirect */
+.login-text {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.login-link {
+    color: #4e8cff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+/* Message */
+.message {
+    margin-top: 10px;
+    color: #e63946;
+    font-size: 14px;
+}
+

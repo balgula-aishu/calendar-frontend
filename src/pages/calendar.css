@@ -1,0 +1,368 @@
+/* ===========================
+   GLOBAL CALENDAR CONTAINER
+   Option B - White theme
+   =========================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #ffffff;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #222;
+}
+
+.calendar-shell {
+  width: 100%;
+  height: 100vh;
+  background: #ffffff;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* overflow: hidden; */
+}
+
+/* ===========================
+   TOP BAR
+   =========================== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.month-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: #f3f3f3;
+  border: 1px solid #e0e0e0;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.month-label {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 6px 10px;
+}
+
+.right-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* search / today */
+.search-box {
+  padding: 6px 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.today-btn {
+  background: #0078ff;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Profile bubble (blue) */
+.profile-bubble {
+  width: 34px;
+  height: 34px;
+  background: #0078ff;
+  border-radius: 50%;
+  color:black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  position: relative;
+}
+
+.profile-popup {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 10px;
+  width: 160px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  z-index: 120;
+}
+
+.logout-btn {
+  width: 100%;
+  background: #ff5757;
+  color: white;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+/* ===========================
+   CREATE EVENT
+   =========================== */
+.create-row { margin: 10px 0; }
+.create-btn {
+  background: #0078ff;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===========================
+   WEEK HEADER
+   =========================== */
+.week-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-bottom: none;
+  text-align: center;
+  padding: 10px 0;
+  font-weight: 600;
+  color: #444;
+}
+
+/* ===========================
+   CALENDAR GRID
+   =========================== */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: calc(100vh - 240px); /* keeps everything on screen */
+  border: 1px solid #e5e5e5;
+  border-top: none;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   DAY CELL
+   =========================== */
+.cell {
+  border-left: 1px solid #f1f1f1;
+  border-top: 1px solid #f1f1f1;
+  padding: 8px;
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+}
+
+.cell.empty {
+  background: #fafafa;
+}
+
+.cell.day:hover {
+  background: #fbfdff;
+}
+
+.day-number {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.day-number.today {
+  color: #0078ff;
+}
+
+/* ===========================
+   EVENT BADGES INSIDE CELL
+   =========================== */
+.day-events {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.event-badge {
+  background: #eaf4ff;
+  border-left: 4px solid #0078ff;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+}
+
+.event-badge.upcoming {
+  background: #fff6e0;
+  border-left-color: #ff9800;
+}
+
+.event-more {
+  font-size: 12px;
+  color: #0078ff;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+/* ===========================
+   EVENT LIST MODAL (day click)
+   =========================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.18);
+  z-index: 10;
+}
+
+.event-list-modal, .event-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  width: 360px;
+  max-height: 70vh;
+  overflow-y: auto;
+  border: 1px solid #e6e6e6;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+  z-index: 1000;
+}
+
+.event-list-modal h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+/* Each event item inside the modal */
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fbfcfd;
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #f1f1f1;
+}
+
+.update-btn {
+  background: #ffa700;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.close-btn {
+  margin-top: 8px;
+  width: 100%;
+  background: #0078ff;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===========================
+   NOTIFICATION BELL MODAL
+   =========================== */
+.notif-modal {
+  position: fixed;
+  right: 20px;
+  top: 70px;
+  width: 340px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+  z-index: 10;
+}
+
+.notif-item {
+  background: #fbfcfd;
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #f1f1f1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* small red badge for bell */
+.notif-badge {
+  background: #ff4d4d;
+  color: white;
+  font-size: 12px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+/* ===========================
+   REMINDER POPUP (small toast)
+   =========================== */
+.reminder-popup {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #fff;
+  color: #111;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border-left: 4px solid #0078ff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  z-index: 600;
+  transition: transform .45s ease, opacity .45s ease;
+}
+
+.reminder-popup.reminder-hide {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* small responsive niceties */
+@media (max-width: 900px) {
+  .calendar-grid { height: calc(100vh - 320px); }
+  .event-list-modal, .notif-modal { width: 92%; left: 50%; transform: translateX(-50%); }
+}
+
+
+
+
+
+
+
